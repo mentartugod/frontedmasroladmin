@@ -10,22 +10,25 @@
 /* ===== HERO MEJORADO ===== */
 .hero-avocado {
     background: linear-gradient(
-        135deg,
-        rgba(15,20,18,0.85),
-        rgba(76,175,80,0.15)
+        180deg,
+        rgba(15,20,18,0.95) 0%,
+       #1e2217 40%,
+        rgba(22,29,26,0.85) 100%
     ),
     url('https://images.unsplash.com/photo-1592928302636-92e4c5c1a1d4') center/cover;
-    padding: 160px 10%;
-    position: relative;
-    overflow: hidden;
+
+    padding: 130px 10% 140px; /* 👈 más espacio abajo */
+    margin-bottom: 60px;      /* 👈 separa visualmente de las cards */
 }
+
+
 
 .hero-avocado::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 30% 50%, rgba(76,175,80,0.15), transparent 60%);
-    animation: pulse 8s ease-in-out infinite;
+    background: radial-gradient(circle at 40% 50%, rgba(76,175,80,0.08), transparent 65%);
+    opacity: 0.4;
 }
 
 @keyframes pulse {

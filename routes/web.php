@@ -15,6 +15,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClimaController;
 use App\Http\Controllers\FinanceClienteController;
 use App\Http\Controllers\AgricultureController;
+use App\Http\Controllers\AdminController;
 
 //PRECIOS API-RUTAS
 Route::prefix('agro')->group(function () {
@@ -131,3 +132,25 @@ Route::middleware(['custom.auth'])->prefix('client')->name('client.')->group(fun
     Route::post('/finances', [FinanceClienteController::class, 'store'])
         ->name('finances.store');
 });
+
+// Route::middleware(['auth', 'admin'])->group(function () {
+
+//     Route::get('/admin', function () {
+//         return view('admin.dashboard');
+//     });
+
+    // Route::get('/admin/users', function () {
+    //     return view('admin.users');
+    // });
+
+// });
+
+
+
+Route::get('/admin/users', [AdminController::class, 'users'])
+    ->middleware('front.admin')
+    ->name('admin.users');
+
+Route::delete('/admin/users/{id}', [AdminController::class, 'delete'])
+    ->name('admin.users.delete')
+    ->middleware('front.admin');

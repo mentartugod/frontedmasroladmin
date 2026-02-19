@@ -38,6 +38,14 @@
 
         @else
             {{-- ✅ Usuario autenticado --}}
+            @if(session('user') && isset(session('user')['role']) && session('user')['role'] === 'admin')
+    <li>
+        <a href="{{ route('admin.users') }}" class="af-nav-link">
+            <i class="fa-solid fa-user-shield"></i> Admin
+        </a>
+    </li>
+@endif
+
             <li>
                 <a href="{{ route('Agronomy.index') }}" 
                     class="af-nav-link {{ str_contains($currentRoute, 'Agronomy') ? 'active' : '' }}">
@@ -305,4 +313,6 @@
             financeMenu.classList.remove('show');
         }
     });
+
+
 </script>
