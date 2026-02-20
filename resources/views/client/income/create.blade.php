@@ -121,6 +121,8 @@
             
             <form action="{{ route('client.income.store') }}" method="POST">
                 @csrf
+                
+                   <input type="hidden" name="type" value="income">
 
                 <div class="form-group-income">
                     <label for="income_amount">

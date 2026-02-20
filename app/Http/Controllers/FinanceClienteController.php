@@ -73,7 +73,7 @@ class FinanceClienteController extends Controller
             return back()->with('error', 'Error al cargar las finanzas');
         }
 
-        $finances = collect($response->json());
+        $finances = collect($response->json('data'));
 
         // Obtener filtro si existe
         $filter = $request->get('filter', 'all');
